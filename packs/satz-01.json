@@ -1,0 +1,128 @@
+{
+ "id": "satz-01",
+ "version": 1,
+ "title": "Sätze 1 – Familie",
+ "notes": "Mutter und Vater sagt man fast nie allein, sondern immer als „meine“: mama / mmi (familiär), lwalida (respektvoll). Genauso baba / bba und lwalid.\n\nOnkel und Tante unterscheiden die Seite: 3mmi / 3mmti = Vaterseite, khali / khalti = Mutterseite.\n\nQuelle: Sätze aus dem Darija Open Dataset (DODa, CC BY-NC 4.0) und Alltagsausdrücke, für diese App gekürzt, ins Deutsche übersetzt und an die Schreibweise angepasst.",
+ "cards": [
+  [
+   "Das ist mein Bruder",
+   "hada khoya",
+   ""
+  ],
+  [
+   "Das ist meine Schwester",
+   "hadi khti",
+   ""
+  ],
+  [
+   "Das ist meine Mutter",
+   "hadi mama / hadi lwalida",
+   "lwalida klingt respektvoller"
+  ],
+  [
+   "Das ist mein Vater",
+   "hada baba / hada lwalid",
+   ""
+  ],
+  [
+   "Wie geht es deinen Eltern?",
+   "kidayrin lwalidin dyalk?",
+   ""
+  ],
+  [
+   "Grüß deine Familie von mir",
+   "sellem li 3la l3a2ila",
+   ""
+  ],
+  [
+   "Hast du Geschwister?",
+   "wach 3ndek khut?",
+   "khut = Geschwister"
+  ],
+  [
+   "Ich habe einen jüngeren Bruder",
+   "3ndi khoya sghir menni",
+   "sghir menni = jünger als ich"
+  ],
+  [
+   "Meine ältere Schwester ist Lehrerin",
+   "khti lkbira ostada",
+   ""
+  ],
+  [
+   "Hast du Kinder?",
+   "wach 3ndek chi drari?",
+   "drari = Kinder"
+  ],
+  [
+   "Den Kindern geht's gut, danke",
+   "drari bikhir, chokran",
+   ""
+  ],
+  [
+   "Bist du verheiratet? (zu einem Mann)",
+   "wach nta mzowwej?",
+   "zu einer Frau: wach nti mzowwja?"
+  ],
+  [
+   "Ich bin nicht verheiratet",
+   "ana machi mzowwej",
+   "Frau: machi mzowwja"
+  ],
+  [
+   "Wie heißt dein Vater?",
+   "chno smit babak?",
+   ""
+  ],
+  [
+   "Wie alt ist dein Bruder?",
+   "ch7al f 3mer khouk?",
+   ""
+  ],
+  [
+   "Was macht dein Vater beruflich?",
+   "fach khddam babak?",
+   ""
+  ],
+  [
+   "Ich bin mit meiner Familie gekommen",
+   "jit m3a l3a2ila dyali",
+   ""
+  ],
+  [
+   "mein Onkel (Vaterseite / Mutterseite)",
+   "3mmi / khali",
+   ""
+  ],
+  [
+   "meine Tante (Vaterseite / Mutterseite)",
+   "3mmti / khalti",
+   ""
+  ],
+  [
+   "mein Cousin",
+   "wld 3mmi / wld khali",
+   "Cousine: bent 3mmi / bent khali"
+  ],
+  [
+   "meine Oma",
+   "jeddti / mima",
+   ""
+  ],
+  [
+   "mein Opa",
+   "jeddi",
+   ""
+  ],
+  [
+   "Ich habe dich vermisst",
+   "twa7echtek",
+   "Mehrere: twa7echtkom"
+  ],
+  [
+   "Gott segne deine Eltern (großes Danke)",
+   "lah yr7em lwalidin",
+   "Sehr herzliches Danke, hört man ständig"
+  ]
+ ]
+}

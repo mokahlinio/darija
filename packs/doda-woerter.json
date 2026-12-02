@@ -1,13 +1,13 @@
 {
  "id": "doda-woerter",
- "version": 1,
+ "version": 2,
  "title": "Wortschatz – Kleine Wörter 2",
  "notes": "Ergänzt Basics 6 – Kleine Wörter.\n\nQuelle: Darija Open Dataset (DODa), github.com/darija-open-dataset/dataset – Lizenz CC BY-NC 4.0. Auswahl, deutsche Übersetzung und Schreibweise für diese App angepasst, einzelne Beispielsätze ergänzt.",
  "cards": [
   [
-   "oft / meistens",
-   "ghaliban",
-   ""
+   "meistens",
+   "f lghalib / ghaliban",
+   "f lghalib ist alltäglicher"
   ],
   [
    "bald",
@@ -61,8 +61,8 @@
   ],
   [
    "besonders",
-   "khususan",
-   ""
+   "bl khusus / khususan",
+   "bl khusus ist alltäglicher"
   ],
   [
    "normalerweise",

@@ -1,0 +1,108 @@
+{
+ "id": "satz-04",
+ "version": 1,
+ "title": "Sätze 4 – Unterwegs: Taxi & Wege",
+ "notes": "chedd heißt hier nehmen: nchedd taxi = ich nehme ein Taxi.\n\nIm Petit Taxi fragt man nach dem Taxameter (lcontour). Läuft er nicht, den Preis vorher ausmachen.\n\nQuelle: Sätze aus dem Darija Open Dataset (DODa, CC BY-NC 4.0) und Alltagsausdrücke, für diese App gekürzt, ins Deutsche übersetzt und an die Schreibweise angepasst.",
+ "cards": [
+  [
+   "Wo ist …?",
+   "fin kayn …? / fin kayna …?",
+   "kayna bei weiblichen Wörtern"
+  ],
+  [
+   "Wo ist der Bahnhof?",
+   "fin kayna lagar?",
+   "lagar aus dem Französischen la gare"
+  ],
+  [
+   "Wo ist die Bushaltestelle?",
+   "fin kayna lblasa d ttobis?",
+   ""
+  ],
+  [
+   "Wo bekomme ich ein Taxi?",
+   "fin n9der nchedd taxi?",
+   ""
+  ],
+  [
+   "Geh geradeaus",
+   "sir nichan",
+   ""
+  ],
+  [
+   "Bieg rechts ab",
+   "dor 3la limen",
+   ""
+  ],
+  [
+   "Bieg links ab",
+   "dor 3la lisser",
+   ""
+  ],
+  [
+   "Ist es weit?",
+   "wach b3id?",
+   ""
+  ],
+  [
+   "Es ist nah",
+   "9rib",
+   ""
+  ],
+  [
+   "Halt hier, bitte",
+   "w9ef hna 3afak",
+   ""
+  ],
+  [
+   "Läuft der Taxameter?",
+   "wach lcontour khddam?",
+   ""
+  ],
+  [
+   "Zum Flughafen, bitte",
+   "l aeroport 3afak",
+   ""
+  ],
+  [
+   "Wie viel kostet es bis …?",
+   "bch7al l …?",
+   ""
+  ],
+  [
+   "Wann fährt der Bus ab?",
+   "imta kayt7errek ttobis?",
+   ""
+  ],
+  [
+   "Fährt dieser Bus zum Strand?",
+   "wach had ttobis kaymchi l b7er?",
+   ""
+  ],
+  [
+   "Der Zug hat Verspätung",
+   "ttran m3ettel",
+   ""
+  ],
+  [
+   "Ich habe mich verlaufen",
+   "tlft",
+   ""
+  ],
+  [
+   "Kannst du mir helfen?",
+   "momkin t3awenni?",
+   ""
+  ],
+  [
+   "Ich suche ein Hotel",
+   "kan9elleb 3la chi otil",
+   ""
+  ],
+  [
+   "Ich nehme ein Taxi",
+   "ghanchedd taxi",
+   ""
+  ]
+ ]
+}

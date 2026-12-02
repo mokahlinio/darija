@@ -1,0 +1,108 @@
+{
+ "id": "satz-05",
+ "version": 1,
+ "title": "Sätze 5 – Souk, Café & Handeln",
+ "notes": "Handeln gehört im Souk dazu. Freundlich bleiben, ruhig weggehen, oft kommt dann ein besserer Preis.\n\nhak heißt „hier, nimm“ beim Überreichen, zu einer Frau haki.\n\nQuelle: Sätze aus dem Darija Open Dataset (DODa, CC BY-NC 4.0) und Alltagsausdrücke, für diese App gekürzt, ins Deutsche übersetzt und an die Schreibweise angepasst.",
+ "cards": [
+  [
+   "Wie viel kostet das?",
+   "bch7al hada? / ch7al hada?",
+   ""
+  ],
+  [
+   "Das ist zu teuer",
+   "ghali bzzaf",
+   ""
+  ],
+  [
+   "Geht es billiger?",
+   "n9es chwiya 3afak",
+   "n9es = runtergehen (mit dem Preis)"
+  ],
+  [
+   "Was ist dein letzter Preis?",
+   "chno akhir taman?",
+   ""
+  ],
+  [
+   "Ich gebe dir 50 Dirham",
+   "n3tik khamsin derhem",
+   ""
+  ],
+  [
+   "Hast du etwas Günstigeres?",
+   "3ndek chi 7aja rkhisa?",
+   ""
+  ],
+  [
+   "Ich schaue nur",
+   "ghir kanchof",
+   ""
+  ],
+  [
+   "Ich nehme das",
+   "bghit hada",
+   ""
+  ],
+  [
+   "Das gefällt mir",
+   "3jbni hada",
+   ""
+  ],
+  [
+   "Nein danke, ich will es nicht",
+   "la chokran, ma bghitoch",
+   ""
+  ],
+  [
+   "Hast du Wechselgeld?",
+   "wach 3ndek sserf?",
+   ""
+  ],
+  [
+   "Gib mir ein Kilo Tomaten",
+   "3tini kilo d matecha",
+   ""
+  ],
+  [
+   "Gibt es …?",
+   "wach kayn …?",
+   ""
+  ],
+  [
+   "Es ist keins mehr da",
+   "ma b9ach",
+   ""
+  ],
+  [
+   "Einen Minztee, bitte",
+   "wa7ed atay b na3na3 3afak",
+   ""
+  ],
+  [
+   "Einen Kaffee halb-halb, bitte",
+   "wa7ed nss nss 3afak",
+   ""
+  ],
+  [
+   "Die Rechnung, bitte",
+   "l7ssab 3afak",
+   ""
+  ],
+  [
+   "Kann ich mit Karte zahlen?",
+   "wach n9der nkhelles b lkarta?",
+   ""
+  ],
+  [
+   "Wo ist die Toilette?",
+   "fin kayn twalit?",
+   ""
+  ],
+  [
+   "Hier, bitte (beim Überreichen)",
+   "hak / haki",
+   "haki zu einer Frau"
+  ]
+ ]
+}

@@ -9,8 +9,8 @@ const DAY = 86400000;
 const defaultState = () => ({
   lessons: [],
   cards: [],
-  stats: { streak: 0, lastDay: null },
-  settings: { direction: 'de-da', courseStart: '2026-10-15', lastLesson: '', newPerDay: 30 },
+  stats: { streak: 0, lastDay: null, today: { day: null, n: 0 } },
+  settings: { direction: 'de-da', lastLesson: '', newPerDay: 10, dailyGoal: 20 },
 });
 
 let state = load();
@@ -22,7 +22,9 @@ function load() {
       const d = defaultState();
       const st = { ...d, ...s, stats: { ...d.stats, ...s.stats }, settings: { ...d.settings, ...s.settings } };
       // Einmalig: Tageslimit für neue Karten von 15 auf 30 anheben
-      if (!st.settings.limit30) { st.settings.newPerDay = 30; st.settings.limit30 = true; }
+      // v2: 30 neue Karten am Tag erzeugen nach zwei Wochen 150+ Wiederholungen täglich → auf 10 senken
+      if (!st.settings.v2) { if (+st.settings.newPerDay >= 20) st.settings.newPerDay = 10; st.settings.v2 = true; }
+      if (!st.stats.today) st.stats.today = { day: null, n: 0 };
       return st;
     }
   } catch (e) { /* leerer oder kaputter Speicher → Neustart */ }
@@ -45,6 +47,17 @@ const localDate = (d = new Date()) => d.toLocaleDateString('sv-SE');
 const startOfDay = (t = Date.now()) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const fmtDate = s => s ? new Date(s + 'T12:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+// Darija mit hervorgehobenen Zahl-Buchstaben (3 = ع, 7 = ح, 9 = ق, 2 = ء)
+const SND = { '2': 'ء', '3': 'ع', '7': 'ح', '9': 'ق' };
+const hl = s => esc(s).replace(/([2379])/g, (m, d) => `<span class="snd" title="${SND[d]}">${d}</span>`);
+// Varianten „a / b“: erste groß, weitere klein darunter
+const daBig = s => { const [a, ...r] = String(s).split(/\s*\/\s*/); return hl(a) + (r.length ? `<span class="alt">auch: ${r.map(hl).join(', ')}</span>` : ''); };
+const doneToday = () => state.stats.today && state.stats.today.day === localDate() ? state.stats.today.n : 0;
+function countToday() {
+  const t = state.stats.today || (state.stats.today = { day: null, n: 0 });
+  if (t.day !== localDate()) { t.day = localDate(); t.n = 0; }
+  t.n++;
+}
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 const getCard = id => state.cards.find(c => c.id === id);
@@ -214,7 +227,7 @@ function cardRow(c, showLesson) {
   const search = esc(norm(`${c.de} ${c.da} ${c.note}`));
   return `<a class="item" href="#/edit/${c.id}" data-search="${search}">
     <div>
-      <div class="da">${esc(c.da)}</div>
+      <div class="da">${hl(c.da)}</div>
       <div class="de">${esc(c.de)}</div>
       ${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}
       ${l ? `<div class="lesson-name">${esc(l.title)}</div>` : ''}
@@ -222,6 +235,43 @@ function cardRow(c, showLesson) {
     ${srsBadge(c)}
   </a>`;
 }
+
+/* ---------- Zellige-Stern: füllt sich mit dem Tagesziel ---------- */
+function starPath(cx, cy, R, r) {
+  const pts = [];
+  for (let i = 0; i < 16; i++) {
+    const a = Math.PI / 8 * i - Math.PI / 2, rad = i % 2 ? r : R;
+    pts.push(`${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`);
+  }
+  return 'M' + pts.join('L') + 'Z';
+}
+function zellige(pct) {
+  const outer = starPath(60, 60, 56, 41), inner = starPath(60, 60, 30, 22);
+  const h = Math.round(120 * Math.min(1, pct));
+  return `<svg class="zellige ${pct >= 1 ? 'full' : ''}" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><clipPath id="fillclip"><rect x="0" y="${120 - h}" width="120" height="${h}"/></clipPath></defs>
+    <path class="z-base" d="${outer}"/>
+    <g clip-path="url(#fillclip)"><path class="z-fill" d="${outer}"/></g>
+    <path class="z-line" d="${outer}"/>
+    <path class="z-inner" d="${inner}"/>
+  </svg>`;
+}
+
+const LEVEL = { Basics: 'Basics', 'Sätze': 'Sätze', Grammatik: 'Grammatik', Wortschatz: 'Wortschatz' };
+const GROUPS = ['Basics', 'Sätze', 'Grammatik', 'Wortschatz', 'Eigene'];
+const groupOf = l => LEVEL[(l.title || '').split(/[ –]/)[0]] || 'Eigene';
+const lessonProgress = id => { const cs = lessonCards(id); return cs.length ? cs.filter(c => c.srs.reps > 0).length / cs.length : 0; };
+function lessonRow(l) {
+  const n = lessonCards(l.id).length, d = dueCards(l.id).length, pr = lessonProgress(l.id);
+  const name = l.title.replace(/^(Basics|Sätze|Grammatik|Wortschatz)\s*(\d+\w?)?\s*–\s*/, '');
+  const num = (l.title.match(/^(?:Basics|Sätze|Grammatik)\s*(\d+\w?)/) || [])[1] || '';
+  return `<a class="lrow" href="#/lesson/${l.id}">
+    <span class="lnum">${esc(num)}</span>
+    <span class="lbody"><b>${esc(name)}</b><span class="lbar"><i style="width:${Math.round(pr * 100)}%"></i></span></span>
+    <span class="lmeta">${d ? `<span class="badge due">${d}</span>` : pr >= 1 ? '<span class="badge ok">✓</span>' : `<span class="muted small">${n}</span>`}</span>
+  </a>`;
+}
+const natural = (a, b) => a.title.localeCompare(b.title, 'de', { numeric: true });
 
 /* ---------- Aussprache-Hilfe für die Startseite ---------- */
 const SOUNDS = [
@@ -234,12 +284,12 @@ const SOUNDS = [
   ['ch', 'ش', 'Wie deutsches „sch“ (manche schreiben auch sh).', 'chokran = danke · chwiya = ein bisschen'],
 ];
 
-let soundsOpen = true;
-try { soundsOpen = localStorage.getItem('darija-sounds-open') !== '0'; } catch (e) { /* egal */ }
+let soundsOpen = false;
+try { soundsOpen = localStorage.getItem('darija-sounds-open') === '1'; } catch (e) { /* egal */ }
 
 function soundsCard() {
   return `<details class="card sounds" data-sounds ${soundsOpen ? 'open' : ''}>
-    <summary><b>🔤 Aussprache: Zahlen in der Umschrift</b></summary>
+    <summary><b>Was bedeuten 3, 7 und 9?</b></summary>
     <p class="muted small">Für Laute, die es im Deutschen nicht gibt, schreibt man in Marokko Zahlen, die dem arabischen Buchstaben ähnlich sehen – so auch in WhatsApp.</p>
     <div class="sound-list">${SOUNDS.map(([sym, ar, how, ex]) => `<div class="sound">
       <div class="sym">${esc(sym)}<span>${ar}</span></div>
@@ -252,65 +302,58 @@ const views = {
   /* ---------- Start ---------- */
   home() {
     const due = dueCards().length, total = state.cards.length;
-    const learned = state.cards.filter(c => c.srs.reps > 0).length;
-    const start = new Date(state.settings.courseStart + 'T00:00').getTime();
-    const days = Math.round((start - startOfDay()) / DAY);
-    let banner = '';
-    if (days > 0) banner = `<div class="banner">🇲🇦 Noch <b>${plural(days, 'Tag', 'Tage')}</b> bis zum Sprachkurs (${fmtDate(state.settings.courseStart)})</div>`;
-    else if (days === 0) banner = `<div class="banner">🎉 Heute startet dein Sprachkurs! Leg danach direkt eine <a href="#/lessonEdit/new"><b>neue Lektion</b></a> an.</div>`;
+    const hour = new Date().getHours();
+    const greet = hour < 11 ? 'Sbah lkhir' : hour < 18 ? 'Salam' : 'Msa lkhir';
 
     if (!total) {
       return `<div class="stack">
-        <h1>Salam! 👋</h1>
-        ${banner}
-        <div class="card empty">
-          <span class="emoji">📚</span>
-          <p>Noch keine Karten. Importier unten die Basics und Video-Lektionen – oder leg eine eigene Lektion an.</p>
-        </div>
+        <h1 class="greet">${greet}, Giuli</h1>
+        <div class="card empty"><p>Hol dir zuerst die Basics. Danach plant die App jeden Tag eine kurze Runde für dich.</p></div>
         ${packSection()}
-        <a class="btn block" href="#/lessonEdit/new">Eigene Lektion anlegen</a>
         ${soundsCard()}
       </div>`;
     }
 
-    const recent = sortedLessons().slice(0, 3).map(l => {
-      const n = lessonCards(l.id).length, d = dueCards(l.id).length;
-      return `<a class="item" href="#/lesson/${l.id}"><div><div class="da">${esc(l.title)}</div><div class="de">${fmtDate(l.date)} · ${plural(n, 'Karte', 'Karten')}</div></div>${d ? `<span class="badge due">${d} fällig</span>` : ''}</a>`;
-    }).join('');
+    const goal = +state.settings.dailyGoal || 20, done = doneToday();
+    const pct = done / goal, mins = Math.max(1, Math.round(due * 8 / 60));
+    const streak = currentStreak();
+    const next = state.lessons.filter(l => !l.packId || lessonProgress(l.id) < 1).sort(natural)
+      .sort((a, b) => GROUPS.indexOf(groupOf(a)) - GROUPS.indexOf(groupOf(b)))
+      .slice(0, 3);
 
     return `<div class="stack">
-      <h1>Salam! 👋</h1>
-      ${banner}
-      <div class="stats">
-        <div class="stat"><b>${due}</b><span>fällig</span></div>
-        <div class="stat"><b>${learned}/${total}</b><span>gelernt</span></div>
-        <div class="stat"><b>${currentStreak()}🔥</b><span>Tage am Stück</span></div>
-      </div>
+      <section class="today">
+        ${zellige(pct)}
+        <div class="today-text">
+          <h1 class="greet">${greet}, Giuli</h1>
+          <p>${done >= goal ? `Tagesziel geschafft. <b>Bssa7tek!</b>` : done ? `${done} von ${goal} Karten heute.` : `Heute ${goal} Karten, dann ist der Stern voll.`}</p>
+          <p class="streak">${streak ? `${plural(streak, 'Tag', 'Tage')} am Stück` : 'Heute startet deine Serie'}</p>
+        </div>
+      </section>
       ${due
-        ? `<a class="btn primary big block" href="#/review">Jetzt wiederholen (${due})</a>`
-        : `<div class="card"><b>Alles erledigt für jetzt ✅</b><p class="muted small">Neue Karten oder Quiz gehen trotzdem immer.</p></div>`}
-      <div class="row-flex">
-        <a class="btn" style="flex:1" href="#/quiz">🎯 Quiz</a>
-        <a class="btn" style="flex:1" href="#/review?all=1">🔁 Alles üben</a>
+        ? `<a class="btn primary big block" href="#/review">Runde starten <small>${plural(due, 'Karte', 'Karten')} · ca. ${mins} Min</small></a>`
+        : `<div class="card calm"><b>Für heute ist nichts mehr fällig.</b><p class="muted small">Wenn du Lust hast: ein Quiz oder eine Lektion frei üben.</p></div>`}
+      <div class="duo">
+        <a class="btn" href="#/quiz">Quiz</a>
+        <a class="btn" href="#/review?all=1">Frei üben</a>
       </div>
       ${packSection(true)}
-      ${recent ? `<div class="spread"><h2>Letzte Lektionen</h2><a class="muted small" href="#/lessons">Alle →</a></div><div class="list">${recent}</div>` : ''}
+      ${next.length ? `<div class="spread"><h2>Weiter lernen</h2><a class="muted small" href="#/lessons">Alle Lektionen</a></div><div class="list">${next.map(lessonRow).join('')}</div>` : ''}
       ${soundsCard()}
     </div>`;
   },
 
   /* ---------- Lektionen ---------- */
   lessons() {
-    const rows = sortedLessons().map(l => {
-      const n = lessonCards(l.id).length, d = dueCards(l.id).length;
-      return `<a class="item" href="#/lesson/${l.id}"><div><div class="da">${esc(l.title)}</div><div class="de">${fmtDate(l.date)} · ${plural(n, 'Karte', 'Karten')}</div></div>${d ? `<span class="badge due">${d} fällig</span>` : ''}</a>`;
+    const groups = GROUPS.map(g => {
+      const ls = state.lessons.filter(l => groupOf(l) === g).sort(natural);
+      return ls.length ? `<h2 class="group">${g}</h2><div class="list">${ls.map(lessonRow).join('')}</div>` : '';
     }).join('');
     const loose = lessonCards('none').length;
     return `<div class="stack">
-      <div class="spread"><h1>Lektionen</h1><a class="btn primary" href="#/lessonEdit/new">+ Neu</a></div>
-      ${packSection()}
-      ${rows || loose ? `<div class="list">${rows}${loose ? `<a class="item" href="#/lesson/none"><div><div class="da">Ohne Lektion</div><div class="de">${plural(loose, 'Karte', 'Karten')}</div></div></a>` : ''}</div>`
-        : `<div class="card empty"><span class="emoji">🗂️</span>Leg pro Kursstunde oder Video eine Lektion an, z. B. „Stunde 1 – Begrüßung“.</div>`}
+      <div class="spread"><h1>Lektionen</h1><a class="btn small-btn" href="#/lessonEdit/new">Eigene Lektion</a></div>
+      ${groups ? groups + packSection() : packSection() + `<div class="card empty">Noch keine Lektionen. Importier oben die Basics.</div>`}
+      ${loose ? `<div class="list"><a class="lrow" href="#/lesson/none"><span class="lnum"></span><span class="lbody"><b>Ohne Lektion</b></span><span class="lmeta muted small">${loose}</span></a></div>` : ''}
     </div>`;
   },
 
@@ -428,8 +471,8 @@ const views = {
       if (!s.total) return `<div class="stack"><div class="card empty"><span class="emoji">🎉</span><b>Nichts fällig.</b><p>Deine nächsten Wiederholungen kommen später.</p></div>
         ${lessonCards(s.lid).length ? `<a class="btn primary block" href="#/review?all=1${s.lid ? `&lesson=${s.lid}` : ''}">Trotzdem alles üben</a>` : ''}
         <a class="btn block" href="#/home">Zur Startseite</a></div>`;
-      return `<div class="stack"><div class="card empty"><span class="emoji">💪</span><b>Geschafft!</b><p>${plural(s.done, 'Karte', 'Karten')} wiederholt. Bssa7tek!</p></div>
-        <a class="btn primary block" href="#/quiz${s.lid ? `?lesson=${s.lid}` : ''}">🎯 Noch ein Quiz</a>
+      return `<div class="stack"><section class="today done">${zellige(doneToday() / (+state.settings.dailyGoal || 20))}<div class="today-text"><h1 class="greet">Bssa7tek!</h1><p>${plural(s.done, 'Karte', 'Karten')} geschafft, heute insgesamt ${doneToday()}.</p></div></section>
+        <a class="btn primary block" href="#/quiz${s.lid ? `?lesson=${s.lid}` : ''}">Noch ein Quiz</a>
         <a class="btn block" href="#/home">Zur Startseite</a></div>`;
     }
 
@@ -443,15 +486,15 @@ const views = {
     return `<div class="stack">
       <div class="spread small muted"><span>${esc(lessonTitle(s.lid))}</span><span>${s.queue.length} übrig</span></div>
       <div class="progress"><div style="width:${pct}%"></div></div>
-      <div class="flash" data-action="reveal">
+      <div class="flash ${s.revealed ? 'open' : ''}" data-action="reveal">
         <div class="dir">${dirLabel(s.dir)}</div>
-        <div class="prompt">${esc(front)}</div>
+        <div class="prompt ${s.dir === 'da-de' ? 'is-da' : ''}">${s.dir === 'da-de' ? daBig(front) : esc(front)}</div>
         ${s.revealed
-          ? `<hr><div class="answer">${esc(back)}</div>${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}`
-          : `<div class="tap">Antwort im Kopf sagen, dann tippen</div>`}
+          ? `<div class="answer ${s.dir === 'de-da' ? 'is-da' : ''}">${s.dir === 'de-da' ? daBig(back) : esc(back)}</div>${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}`
+          : `<div class="tap">Laut sagen, dann aufdecken</div>`}
       </div>
       ${s.revealed ? `<div class="grades">${grades}</div>` : `<button class="btn primary big block" data-action="reveal">Aufdecken</button>`}
-      <p class="muted small" style="text-align:center">Tastatur: Leertaste = aufdecken, 1–4 = bewerten</p>
+      <p class="muted small kbd-hint">Tastatur: Leertaste deckt auf, 1 bis 4 bewertet</p>
     </div>`;
   },
 
@@ -472,7 +515,7 @@ const views = {
         let cls = '';
         if (it.answered && o === it.right) cls = 'right';
         else if (it.answered && i === it.pick) cls = 'wrong';
-        return `<button class="option ${cls}" data-action="mc" data-i="${i}" ${it.answered ? 'disabled' : ''}>${esc(o)}</button>`;
+        return `<button class="option ${cls} ${it.dir === 'de-da' ? 'is-da' : ''}" data-action="mc" data-i="${i}" ${it.answered ? 'disabled' : ''}>${it.dir === 'de-da' ? hl(o) : esc(o)}</button>`;
       }).join('')}</div>`;
     } else {
       const fb = !it.answered ? '' : {
@@ -492,7 +535,7 @@ const views = {
       <div class="progress"><div style="width:${pct}%"></div></div>
       <div class="flash" style="min-height:160px;cursor:default">
         <div class="dir">${dirLabel(it.dir)}</div>
-        <div class="prompt">${esc(question)}</div>
+        <div class="prompt ${it.dir === 'da-de' ? 'is-da' : ''}">${it.dir === 'da-de' ? daBig(question) : esc(question)}</div>
         ${it.answered && c.note ? `<div class="note">${esc(c.note)}</div>` : ''}
       </div>
       ${body}
@@ -513,9 +556,10 @@ const views = {
             <option value="da-de" ${st.direction === 'da-de' ? 'selected' : ''}>Darija → Deutsch</option>
             <option value="mixed" ${st.direction === 'mixed' ? 'selected' : ''}>Gemischt</option>
           </select></label>
-        <label>Neue Karten pro Tag
+        <label>Neue Karten pro Tag <span class="hint">10 sind genug. Jede neue Karte kommt in den nächsten Wochen mehrmals wieder.</span>
           <select name="newPerDay">${[5, 10, 15, 20, 30, 50, 9999].map(n => `<option value="${n}" ${+st.newPerDay === n ? 'selected' : ''}>${n === 9999 ? 'Unbegrenzt' : n}</option>`).join('')}</select></label>
-        <label>Kursstart<input type="date" name="courseStart" value="${esc(st.courseStart)}"></label>
+        <label>Tagesziel (Karten)
+          <select name="dailyGoal">${[10, 15, 20, 30, 40].map(n => `<option value="${n}" ${+st.dailyGoal === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       </form>
 
       <div class="card stack">
@@ -529,7 +573,7 @@ const views = {
 
       <div class="card stack">
         <h2>Quellen</h2>
-        <p class="muted small">Die Wortschatz-Lektionen basieren auf dem <a href="https://github.com/darija-open-dataset/dataset" target="_blank" rel="noopener"><u>Darija Open Dataset (DODa)</u></a>, Lizenz <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener"><u>CC BY-NC 4.0</u></a>. Für diese App ausgewählt, ins Deutsche übersetzt und an die Schreibweise angepasst. Die Grammatik-Lektionen sind aus YouTube-Lernvideos zusammengefasst, die Basics selbst zusammengestellt.</p>
+        <p class="muted small">Die Wortschatz-Lektionen basieren auf dem <a href="https://github.com/darija-open-dataset/dataset" target="_blank" rel="noopener"><u>Darija Open Dataset (DODa)</u></a>, Lizenz <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener"><u>CC BY-NC 4.0</u></a>. Für diese App ausgewählt, ins Deutsche übersetzt und an die Schreibweise angepasst. Die Sätze stammen zum großen Teil aus den DODa-Beispielsätzen. Die Grammatik-Lektionen sind aus YouTube-Lernvideos zusammengefasst, die Basics selbst zusammengestellt.</p>
       </div>
 
       <div class="card stack">
@@ -603,7 +647,7 @@ function recordQuiz(ok, it) {
   if (ok) session.correct++;
   else {
     session.wrong.push(it.id);
-    if (c) c.srs.due = Math.min(c.srs.due, Date.now()); // Fehler landen in der nächsten Wiederholung
+    if (c && c.srs.reps > 0) c.srs.due = Math.min(c.srs.due, startOfDay() + DAY); // gelernte Karte: morgen wieder dran, nicht sofort
   }
   markActivity();
   save();
@@ -725,13 +769,13 @@ function packSection(compact) {
   if (!fresh.length && !upd.length) return '';
   if (compact) {
     const parts = [fresh.length && plural(fresh.length, 'neue Lektion', 'neue Lektionen'), upd.length && plural(upd.length, 'Update', 'Updates')].filter(Boolean);
-    return `<a class="banner" href="#/lessons">📦 <b>${parts.join(' · ')}</b> bereit →</a>`;
+    return `<a class="banner" href="#/lessons"><b>${parts.join(', ')}</b> bereit zum Import</a>`;
   }
   const row = (p, action, label) => `<div class="item"><div><div class="da">${esc(p.title)}</div><div class="de">${esc(p.source || '')}</div></div><button class="btn" data-action="${action}" data-id="${esc(p.id)}">${label}</button></div>`;
-  return (upd.length ? `<div class="spread"><h2>🔄 Verbesserte Inhalte</h2>${upd.length > 1 ? `<button class="btn primary" data-action="update-all">Alle aktualisieren</button>` : ''}</div>
+  return (upd.length ? `<div class="spread"><h2>Verbesserte Inhalte</h2>${upd.length > 1 ? `<button class="btn primary" data-action="update-all">Alle aktualisieren</button>` : ''}</div>
       <p class="muted small">Korrigierte Fassungen schon importierter Lektionen. Dein Lernstand bleibt erhalten.</p>
       <div class="list">${upd.map(p => row(p, 'update-pack', 'Aktualisieren')).join('')}</div>` : '')
-    + (fresh.length ? `<div class="spread"><h2>📦 Neue Inhalte</h2>${fresh.length > 1 ? `<button class="btn primary" data-action="import-all">Alle importieren</button>` : ''}</div>
+    + (fresh.length ? `<div class="spread"><h2>Neue Inhalte</h2>${fresh.length > 1 ? `<button class="btn primary" data-action="import-all">Alle importieren</button>` : ''}</div>
       <div class="list">${fresh.map(p => row(p, 'import-pack', 'Importieren')).join('')}</div>` : '');
 }
 
@@ -826,8 +870,8 @@ function gradeCurrent(g) {
   if (!s || s.type !== 'review' || !s.revealed) return;
   const id = s.queue.shift(), c = getCard(id);
   if (c) schedule(c, g);
-  if (g === 0) s.queue.splice(Math.min(3, s.queue.length), 0, id); // gleich nochmal zeigen
-  else s.done++;
+  if (g === 0) s.queue.splice(Math.min(6, s.queue.length), 0, id); // später in dieser Runde nochmal
+  else { s.done++; countToday(); }
   s.revealed = false; s.dir = null;
   markActivity(); save(); route();
 }

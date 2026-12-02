@@ -1,13 +1,13 @@
 {
  "id": "yt-04",
- "version": 2,
+ "version": 3,
  "title": "Grammatik 4 – Nomen: Geschlecht, Plural & Artikel",
- "notes": "GESCHLECHT\nWörter auf -a sind (fast immer) feminin: lamba, kelma, tabla, kora, kuzina.\nAlles andere ist maskulin: kelb, bit, kursi, weld, rajel.\nAchtung: tabla (Tisch) ist feminin – anders als im Deutschen.\n\nWEIBLICHE FORM: +a\nkelb → kelba · ustad → ustada · tbib → tbiba\nGilt auch für Adjektive: rajel zwin · mra zwina\nDas Adjektiv steht hinter dem Nomen.\n\nPLURAL\nFeminin: +t → lambat, kelmat, tablat, korat, tomobilat\nMaskulin: keine Regel, immer mitlernen!\nkelb → klab · bit → byut · kursi → krasa · weld → wlad · rajel → rjal\n\nARTIKEL\nder/die/das = l- vorne dran, für alles gleich: lkuzina, lbit, lktab\nVor t, d, s, z, r, n, ch u. a. verschmilzt das l mit dem Anfang: ttabla, rrajel, nnas, ddar\nein/eine = wa7ed + l-: wa7ed lkuzina (wörtlich „eine die Küche“)\n\nDIESER / DIESE\nVor einem Nomen: had (m und f gleich) → had lktab, had rrajel, had lmra\nAllein stehend: hada (m) · hadi (f) · hadu (Plural)\n\nHinweis: Aus dem automatischen YouTube-Transkript rekonstruiert. ⚠︎ = im Video nachhören.",
+ "notes": "GESCHLECHT\nWörter auf -a sind (fast immer) feminin: lamba, kelma, tabla, kora, kuzina.\nAlles andere ist maskulin: kelb, bit, kursi, weld, rajel.\nAchtung: tabla (Tisch) ist feminin – anders als im Deutschen.\n\nWEIBLICHE FORM: +a\nkelb → kelba · ustad → ustada · tbib → tbiba\nGilt auch für Adjektive: rajel zwin · mra zwina\nDas Adjektiv steht hinter dem Nomen.\n\nPLURAL\nFeminin: +t → lambat, kelmat, tablat, korat, tomobilat\nMaskulin: keine Regel, immer mitlernen!\nkelb → klab · bit → byut · kursi → krasa · weld → wlad · rajel → rjal\n\nARTIKEL\nder/die/das = l- vorne dran, für alles gleich: lkuzina, lbit, lktab\nVor t, d, s, z, r, n, ch u. a. verschmilzt das l mit dem Anfang: ttabla, rrajel, nnas, ddar\nein/eine = wa7ed + l-: wa7ed lkuzina (wörtlich „eine die Küche“)\n\nDIESER / DIESE\nVor einem Nomen: had (m und f gleich) → had lktab, had rrajel, had lmra\nAllein stehend: hada (m) · hadi (f) · hadu (Plural)\n\nHinweis: Aus YouTube-Lernvideos zusammengefasst, unsichere Stellen im Dezember 2026 nachgeprüft.",
  "cards": [
   [
    "Lampe",
    "lamba",
-   "feminin (endet auf -a) · ⚠︎ im Video nachhören"
+   "feminin (endet auf -a)"
   ],
   [
    "Wort",
@@ -67,7 +67,7 @@
   [
    "Arzt",
    "tbib",
-   "⚠︎ im Video nachhören"
+   ""
   ],
   [
    "Ärztin",
@@ -147,7 +147,7 @@
   [
    "Stühle",
    "krasa",
-   "⚠︎ im Video nachhören"
+   "Einzahl: kursi"
   ],
   [
    "Jungen (Plural)",
@@ -207,7 +207,7 @@
   [
    "diese hier (Plural)",
    "hadu",
-   "⚠︎ im Video nachhören"
+   ""
   ],
   [
    "dieses Buch",

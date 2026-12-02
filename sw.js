@@ -1,6 +1,6 @@
 // Network-first: immer die neueste Version laden, offline auf den Cache zurückfallen.
-const CACHE = 'darija-v2';
-const ASSETS = ['./', './index.html', './app.js', './styles.css', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-512.png'];
+const CACHE = 'darija-v3';
+const ASSETS = ['./', './index.html', './app.js', './styles.css', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-512.png', './fonts/bricolage.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));

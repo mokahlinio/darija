@@ -1,6 +1,6 @@
 import json, os, re
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "packs")
-REC = "\n\nHinweis: Aus dem automatischen YouTube-Transkript rekonstruiert. ⚠︎ = im Video nachhören."
+REC = "\n\nHinweis: Aus YouTube-Lernvideos zusammengefasst, unsichere Stellen im Dezember 2026 nachgeprüft."
 P = {}
 
 P['basics-01'] = ("Basics 1 – Begrüßung & Höflichkeit", "Basics",
@@ -51,10 +51,10 @@ P['basics-02'] = ("Basics 2 – Kennenlernen & Verständigung", "Basics",
 ("Ich lerne Darija","kant3llem darija",""),
 ("Langsam, bitte","b chwiya 3afak / bchwiya 3afak",""),
 ("Noch einmal, bitte","3awed 3afak",""),
-("Was heißt das auf Darija?","kifach katgulu hadi b darija?","⚠︎ im Kurs bestätigen lassen"),
+("Was heißt das auf Darija?","kifach katgulu hadi b darija?",""),
 ("Wie alt bist du?","ch7al f 3mrek?",""),
 ("Ich bin … Jahre alt","3ndi … 3am","wörtlich: ich habe … Jahre"),
-], 2)
+], 3)
 
 P['basics-03'] = ("Basics 3 – Fragewörter", "Basics",
 "Fragewörter stehen am Satzanfang: fin kayn ssu9? = Wo ist der Markt?", [
@@ -278,7 +278,7 @@ def conj(de_forms, da_forms, notes=None):
     notes = notes or [""] * 8
     return [(d, a, n) for d, a, n in zip(de_forms, da_forms, notes)]
 
-YT1_NOTES = json.load(open(f"{OUT}/yt-01.json"))["notes"]
+YT1_NOTES = re.sub(r"\n\nHinweis:.*$", "", json.load(open(f"{OUT}/yt-01.json"))["notes"], flags=re.S) + REC
 P['yt-01'] = ("Grammatik 1 – Pronomen, Schreibweise & Präsens", "Grammatik", YT1_NOTES, [
 ("ich","ana",""),
 ("du (zu einem Mann)","nta",""),
@@ -288,9 +288,9 @@ P['yt-01'] = ("Grammatik 1 – Pronomen, Schreibweise & Präsens", "Grammatik", 
 ("wir","7na","7 = ح, hartes H aus dem Hals"),
 ("ihr","ntuma / ntoma",""),
 ("sie (Plural)","huma / homa",""),
-("Hemd","9amija","9 = ق, tiefes K hinten im Rachen · ⚠︎ Beispiel unsicher"),
+("Hemd","9amija","9 = ق, tiefes K hinten im Rachen"),
 ("hässlich","khayb / khayeb","kh = wie „ch“ in „Bach“"),
-("Kamel","jmel","j wie in „Journal“ · ⚠︎ Beispiel unsicher"),
+("Kamel","jmel","j wie in „Journal“"),
 ("Iss! (Grundform: essen)","kul","Wird auch gesagt, wenn man jemandem Essen anbietet"),
 ("Trink! (Grundform: trinken)","chrob",""),
 ("Fahr! (Grundform: fahren)","sug / sog",""),
@@ -307,7 +307,7 @@ P['yt-01'] = ("Grammatik 1 – Pronomen, Schreibweise & Präsens", "Grammatik", 
 ) + [
 ("Tee","atay","Marokkanischer Minztee"),
 ("Ich trinke Tee","ana kanchrob atay","Meist ohne „ana“: kanchrob atay"),
-], 4)
+], 5)
 
 P['yt-02'] = ("Grammatik 2 – Neue Verben & Futur (ghadi / gha)", "Grammatik",
 "NEUE VERBEN (Grundform)\nn3es = schlafen · chri = kaufen · hder = sprechen · chouf = sehen\nl3eb = spielen · tyyeb = kochen · sifet = schicken\n\n3 = ع → gepresster Laut tief aus der Kehle\nIn tyyeb steckt ein ط – ein dumpfes T, irgendwo zwischen D und T.\n\nFUTUR – zwei gleichwertige Formen\n1) ghadi + Präsens ohne ka-\n   kan- → n- · kat- → t- · kay- → y-\n   ghadi passt sich an: ghadi (m) · ghadya (f) · ghadyin (Plural)\n   ana ghadi nakul · nti ghadya takli · 7na ghadyin naklu\n2) gha- direkt vors Verb, bleibt immer gleich\n   ana ghanakul · nti ghatakli · 7na ghanaklu\n\nAls Frau sagt man selbst: ana ghadya nakul." + REC, [
@@ -317,7 +317,7 @@ P['yt-02'] = ("Grammatik 2 – Neue Verben & Futur (ghadi / gha)", "Grammatik",
 ("Schau! (Grundform: sehen)","chouf / chuf",""),
 ("Spiel! (Grundform: spielen)","l3eb",""),
 ("Koch! (Grundform: kochen)","tyyeb / tiyeb","Das t ist ein ط – dumpf, zwischen D und T"),
-("Schick! (Grundform: schicken)","sifet","⚠︎ im Video nachhören"),
+("Schick! (Grundform: schicken)","sifet",""),
 ("Couscous","kesksu / kseksu",""),
 ("Fußball","lkora",""),
 ("viel","bzzaf",""),
@@ -332,7 +332,7 @@ P['yt-02'] = ("Grammatik 2 – Neue Verben & Futur (ghadi / gha)", "Grammatik",
 ("Ich werde Couscous kochen","ana ghadi ntyyeb kesksu / ana ghantyyeb kesksu",""),
 ("Wir werden Fußball spielen","7na ghadyin nl3bu lkora / 7na ghanl3bu lkora",""),
 ("Ihr werdet viel einkaufen","ntuma ghadyin tchriw bzzaf / ntuma ghatchriw bzzaf",""),
-], 4)
+], 5)
 
 P['yt-03'] = ("Grammatik 3 – Vergangenheit", "Grammatik",
 "NEUE VERBEN (Grundform)\ndir = machen · khdem = arbeiten · 3um = schwimmen · kteb = schreiben · khud = nehmen\n\nVERGANGENHEIT – zwei Formen\n\n1) Mit kan (war) + Präsensform\n   ana kunt · nta/nti kunti · howa kan · hiya kanet\n   7na kunna · ntuma kuntu · huma kanu\n   ana kunt kanakul = ich war am Essen / ich aß (früher)\n\n2) Ohne kan: Grundform + Endung (im Alltag häufiger)\n   ana -t · nta/nti -ti · howa – · hiya -at\n   7na -na · ntuma -tu · huma -u\n   ana chrebt, nta chrebti, howa chreb, hiya chrbat, 7na chrebna, ntuma chrebtu, huma chrbu\n\nAUSNAHME: Verben mit i/u in der Mitte (dir, sug, 3um …)\n   Bei ich/du/wir/ihr wird daraus ein e, bei er/sie/sie (Pl.) ein a:\n   dert, derti, dar, dart, derna, dertu, daru\n\nNeues Wort: ktab = Buch" + REC, [
@@ -340,7 +340,7 @@ P['yt-03'] = ("Grammatik 3 – Vergangenheit", "Grammatik",
 ("Arbeite! (Grundform: arbeiten)","khdem",""),
 ("Schwimm! (Grundform: schwimmen)","3um",""),
 ("Schreib! (Grundform: schreiben)","kteb",""),
-("Nimm! (Grundform: nehmen)","khud / khod","⚠︎ im Video nachhören"),
+("Nimm! (Grundform: nehmen)","khud / khod",""),
 ("Buch","ktab / lktab",""),
 ] + conj(
   ["ich war","du warst (m)","du warst (f)","er war","sie war","wir waren","ihr wart","sie waren (Plural)"],
@@ -360,12 +360,12 @@ P['yt-03'] = ("Grammatik 3 – Vergangenheit", "Grammatik",
 ("Ich habe Couscous gekocht","ana tyyebt kesksu / ana kunt kantyyeb kesksu","Beide Formen gehen"),
 ("Wir haben Fußball gespielt","7na l3bna lkora / 7na kunna kanl3bu lkora",""),
 ("Ihr habt viel eingekauft","ntuma chritu bzzaf / ntuma kuntu katchriw bzzaf",""),
-("Ich habe ein Buch genommen","ana khdit ktab / ana kunt kanakhod ktab","⚠︎ im Video nachhören"),
-], 4)
+("Ich habe ein Buch genommen","ana khdit ktab","kunt kanakhod ktab = ich habe (früher) immer ein Buch genommen"),
+], 5)
 
 P['yt-04'] = ("Grammatik 4 – Nomen: Geschlecht, Plural & Artikel", "Grammatik",
 "GESCHLECHT\nWörter auf -a sind (fast immer) feminin: lamba, kelma, tabla, kora, kuzina.\nAlles andere ist maskulin: kelb, bit, kursi, weld, rajel.\nAchtung: tabla (Tisch) ist feminin – anders als im Deutschen.\n\nWEIBLICHE FORM: +a\nkelb → kelba · ustad → ustada · tbib → tbiba\nGilt auch für Adjektive: rajel zwin · mra zwina\nDas Adjektiv steht hinter dem Nomen.\n\nPLURAL\nFeminin: +t → lambat, kelmat, tablat, korat, tomobilat\nMaskulin: keine Regel, immer mitlernen!\nkelb → klab · bit → byut · kursi → krasa · weld → wlad · rajel → rjal\n\nARTIKEL\nder/die/das = l- vorne dran, für alles gleich: lkuzina, lbit, lktab\nVor t, d, s, z, r, n, ch u. a. verschmilzt das l mit dem Anfang: ttabla, rrajel, nnas, ddar\nein/eine = wa7ed + l-: wa7ed lkuzina (wörtlich „eine die Küche“)\n\nDIESER / DIESE\nVor einem Nomen: had (m und f gleich) → had lktab, had rrajel, had lmra\nAllein stehend: hada (m) · hadi (f) · hadu (Plural)" + REC, [
-("Lampe","lamba","feminin (endet auf -a) · ⚠︎ im Video nachhören"),
+("Lampe","lamba","feminin (endet auf -a)"),
 ("Wort","kelma","feminin"),
 ("Tisch","tabla / tbla","feminin – anders als im Deutschen"),
 ("Ball","kora","feminin"),
@@ -377,7 +377,7 @@ P['yt-04'] = ("Grammatik 4 – Nomen: Geschlecht, Plural & Artikel", "Grammatik"
 ("Hündin","kelba","kelb + a"),
 ("Lehrer","ustad / ostad",""),
 ("Lehrerin","ustada / ostada","ustad + a"),
-("Arzt","tbib","⚠︎ im Video nachhören"),
+("Arzt","tbib",""),
 ("Ärztin","tbiba","tbib + a"),
 ("schwarz","k7el","f: k7la"),
 ("schöner Mann","rajel zwin","Adjektiv steht hinter dem Nomen"),
@@ -393,7 +393,7 @@ P['yt-04'] = ("Grammatik 4 – Nomen: Geschlecht, Plural & Artikel", "Grammatik"
 ("Autos","tomobilat",""),
 ("Hunde","klab","Maskulin-Plural: einzeln lernen"),
 ("Zimmer (Plural)","byut",""),
-("Stühle","krasa","⚠︎ im Video nachhören"),
+("Stühle","krasa","Einzahl: kursi"),
 ("Jungen (Plural)","wlad","Singular: weld"),
 ("Männer","rjal","Singular: rajel"),
 ("die Küche","lkuzina","Artikel l- gilt für der, die und das"),
@@ -405,11 +405,11 @@ P['yt-04'] = ("Grammatik 4 – Nomen: Geschlecht, Plural & Artikel", "Grammatik"
 ("dieser / diese / dieses (vor einem Nomen)","had","Für m und f gleich"),
 ("dieser hier (allein, männlich)","hada",""),
 ("diese hier (allein, weiblich)","hadi",""),
-("diese hier (Plural)","hadu","⚠︎ im Video nachhören"),
+("diese hier (Plural)","hadu",""),
 ("dieses Buch","had lktab",""),
 ("dieser Mann","had rrajel","Das l hört man hier kaum"),
 ("diese Frau","had lmra","Hier hört man das l deutlich"),
-], 2)
+], 3)
 
 P['yt-05'] = ("Grammatik 5 – Besitz (mein, dein …) & mir/dir", "Grammatik",
 "ENDUNGEN – brauchst du überall\n-i = mein · -ek = dein · -o = sein · -ha = ihr\n-na = unser · -kum = euer · -hum = ihr (Plural)\n\nBESITZ – zwei Formen\n\n1) Allein stehend: dyal + Endung (das ist meins …)\n   Sache männlich: dyali, dyalek, dyalo, dyalha, dyalna, dyalkum, dyalhum\n   Sache weiblich: t vor die Endung → dyalti, dyaltek, dyalto …\n   (Im Alltag hört man oft auch dyali für beides.)\n   had lkuzina dyalti = diese Küche ist meine\n\n2) Direkt am Wort\n   männlich: Endung dran → ktabi, ktabek, ktabo …\n   weiblich: -a weg, dann t + Endung → tomobila → tomobilti, tomobiltek …\n   kuzinti sghira = meine Küche ist klein\n\nMIR / DIR / IHM … (mir und mich sind gleich)\nDieselben Endungen, z. B. -ni = mir/mich, -ek = dir/dich\n3jeb = gefallen\n   Sache männlich → kay3jebni · Sache weiblich → kat3jebni\n   lmeghrib kay3jebni = Marokko gefällt mir\n   almanya kat3jebni = Deutschland gefällt mir (endet auf -a → weiblich)\nghadi nzurek = ich werde dich besuchen (zur = besuchen)" + REC, [
@@ -506,11 +506,11 @@ P['yt-07'] = ("Grammatik 6 – Fragen stellen & antworten", "Grammatik",
 ("Ja, ich bin Student","iyeh, ana talib",""),
 ("Nein, ich bin kein Student","la, ana machi talib","machi = nicht/kein vor Nomen"),
 ("Ich bin 20 (Jahre alt)","3ndi 3chrin 3am / 3chrin","Oft reicht einfach die Zahl"),
-("Wer bist du? (zu einem Mann)","chkun nta?","⚠︎ im Video nachhören"),
+("Wer bist du? (zu einem Mann)","chkun nta?","zu einer Frau: chkun nti?"),
 ("Welches Buch?","achmen ktab?",""),
 ("weil","7it / 7itach",""),
 ("Wann kommst du? (zu einem Mann)","imta ghadi tji?",""),
-])
+], 2)
 
 P['yt-08'] = ("Grammatik 7 – Sätze mit Adjektiven", "Grammatik",
 "„IST / SIND“ FÄLLT WEG\nNomen mit Artikel + Adjektiv ohne Artikel = ganzer Satz\nssak jdid = Die Tasche ist neu\nNomen mit Artikel + Adjektiv mit Artikel = „die neue Tasche“\nssak ljdid = die neue Tasche\n\nARTIKEL-VERDOPPLUNG\nBeginnt ein Wort mit d, n, r, s, t, z (u. a.), wird statt l der erste Buchstabe verdoppelt:\nssak · ddar · rrjal · ttomobilat\n\nADJEKTIV ANPASSEN – Beispiel fer7an (fröhlich)\nmännlich fer7an · weiblich fer7ana\nPlural männlich fer7anin · Plural weiblich fer7anat\nViele Adjektive haben zusätzlich einen eigenen Plural – beide Formen gehen:\nsghir → sghar / sghirin · kbir → kbar / kbirin · jdid → jdad / jdidin\n\nAUSNAHME: i als 3. Buchstabe wird zu y\nghali → ghalya · ghalyin · ghalyat\nzwin bleibt trotzdem regelmäßig: zwina · zwinin · zwinat\n\nACHTUNG\nkbir heißt groß UND alt (bei Menschen): rrjal kbar = Die Männer sind alt\ndar (Haus) ist weiblich, obwohl es nicht auf -a endet: ddar 9riba" + REC, [
@@ -520,7 +520,7 @@ P['yt-08'] = ("Grammatik 7 – Sätze mit Adjektiven", "Grammatik",
 ("Die Stadt ist nah","lmdina 9riba","lmdina ist weiblich → 9riba"),
 ("Die Zimmer sind klein","lbyut sghar / lbyut sghirin","Beide Pluralformen gehen"),
 ("die kleinen Zimmer","lbyut ssghar / lbyut ssghirin","Adjektiv mit Artikel → s verdoppelt"),
-("Die Autos sind groß","ttomobilat kbar / ttomobilat kbirat","⚠︎ im Video nachhören"),
+("Die Autos sind groß","ttomobilat kbar",""),
 ("fröhlich (m)","fer7an",""),
 ("fröhlich (f)","fer7ana","+a"),
 ("fröhlich (Plural m)","fer7anin","+in"),
@@ -534,14 +534,14 @@ P['yt-08'] = ("Grammatik 7 – Sätze mit Adjektiven", "Grammatik",
 ("klein (Plural)","sghar / sghirin",""),
 ("groß / alt (Plural)","kbar / kbirin","kbir = groß, bei Menschen auch alt"),
 ("neu (Plural)","jdad / jdidin",""),
-("billig (Plural)","rkhas / rkhisin","⚠︎ im Video nachhören"),
+("billig (Plural)","rkhas / rkhisin",""),
 ("schwer (Gewicht)","t9il","f: t9ila"),
-("traurig","7zin / m9elle9","⚠︎ im Video nachhören"),
+("traurig","7zin","m9elle9 = genervt, schlecht drauf"),
 ("Das Buch ist neu","lktab jdid",""),
 ("Das Haus ist nah","ddar 9riba","dar ist weiblich, obwohl ohne -a"),
 ("Die Männer sind alt","rrjal kbar / rrjal kbirin","kbir = groß und alt"),
 ("Die Autos sind klein","ttomobilat sghar / ttomobilat sghirat",""),
-])
+], 2)
 
 
 # ---------- Wortschatz aus dem Darija Open Dataset (DODa) ----------
@@ -823,7 +823,7 @@ P['doda-uhrzeit'] = ("Wortschatz – Uhrzeit, Kalender & Monate", "Wortschatz",
 ])
 
 P['doda-woerter'] = ("Wortschatz – Kleine Wörter 2", "Wortschatz", "Ergänzt Basics 6 – Kleine Wörter." + DODA, [
-("oft / meistens","ghaliban",""),
+("meistens","f lghalib / ghaliban","f lghalib ist alltäglicher"),
 ("bald","9riban",""),
 ("früh","bekri",""),
 ("noch / immer noch","mazal","mazal ma … = noch nicht"),
@@ -834,11 +834,11 @@ P['doda-woerter'] = ("Wortschatz – Kleine Wörter 2", "Wortschatz", "Ergänzt 
 ("fast / ungefähr","t9riban",""),
 ("sofort","flblasa",""),
 ("leider","lil2asaf",""),
-("besonders","khususan",""),
+("besonders","bl khusus / khususan","bl khusus ist alltäglicher"),
 ("normalerweise","3adatan",""),
 ("selten","nadiran",""),
 ("oben (im Haus)","lfu9",""),
-])
+], 2)
 
 P['doda-verben-alltag'] = ("Wortschatz – Verben: unterwegs & Alltag", "Wortschatz", "Wie Basics 7: ich-Form im Präsens (ana kan- + Grundform), die Grundform (Imperativ) steht in der Notiz." + DODA, [
 ("ich gehe hinein","ana kandkhol","Geh rein! = dkhol"),
@@ -879,6 +879,135 @@ P['doda-verben-reden'] = ("Wortschatz – Verben: reden, denken, fühlen", "Wort
 ])
 
 
+# ---------- Sätze: ganze Sätze für Familie, Freunde und Urlaub (Dez 2026) ----------
+SRC_S = "\n\nQuelle: Sätze aus dem Darija Open Dataset (DODa, CC BY-NC 4.0) und Alltagsausdrücke, für diese App gekürzt, ins Deutsche übersetzt und an die Schreibweise angepasst."
+
+P['satz-01'] = ("Sätze 1 – Familie", "Sätze",
+"Mutter und Vater sagt man fast nie allein, sondern immer als „meine“: mama / mmi (familiär), lwalida (respektvoll). Genauso baba / bba und lwalid.\n\nOnkel und Tante unterscheiden die Seite: 3mmi / 3mmti = Vaterseite, khali / khalti = Mutterseite." + SRC_S, [
+("Das ist mein Bruder","hada khoya",""),
+("Das ist meine Schwester","hadi khti",""),
+("Das ist meine Mutter","hadi mama / hadi lwalida","lwalida klingt respektvoller"),
+("Das ist mein Vater","hada baba / hada lwalid",""),
+("Wie geht es deinen Eltern?","kidayrin lwalidin dyalk?",""),
+("Grüß deine Familie von mir","sellem li 3la l3a2ila",""),
+("Hast du Geschwister?","wach 3ndek khut?","khut = Geschwister"),
+("Ich habe einen jüngeren Bruder","3ndi khoya sghir menni","sghir menni = jünger als ich"),
+("Meine ältere Schwester ist Lehrerin","khti lkbira ostada",""),
+("Hast du Kinder?","wach 3ndek chi drari?","drari = Kinder"),
+("Den Kindern geht's gut, danke","drari bikhir, chokran",""),
+("Bist du verheiratet? (zu einem Mann)","wach nta mzowwej?","zu einer Frau: wach nti mzowwja?"),
+("Ich bin nicht verheiratet","ana machi mzowwej","Frau: machi mzowwja"),
+("Wie heißt dein Vater?","chno smit babak?",""),
+("Wie alt ist dein Bruder?","ch7al f 3mer khouk?",""),
+("Was macht dein Vater beruflich?","fach khddam babak?",""),
+("Ich bin mit meiner Familie gekommen","jit m3a l3a2ila dyali",""),
+("mein Onkel (Vaterseite / Mutterseite)","3mmi / khali",""),
+("meine Tante (Vaterseite / Mutterseite)","3mmti / khalti",""),
+("mein Cousin","wld 3mmi / wld khali","Cousine: bent 3mmi / bent khali"),
+("meine Oma","jeddti / mima",""),
+("mein Opa","jeddi",""),
+("Ich habe dich vermisst","twa7echtek","Mehrere: twa7echtkom"),
+("Gott segne deine Eltern (großes Danke)","lah yr7em lwalidin","Sehr herzliches Danke, hört man ständig"),
+])
+
+P['satz-02'] = ("Sätze 2 – Freunde & Smalltalk", "Sätze",
+"sa7bi / sa7bti heißt Freund / Freundin. Je nach Ton kann es auch der feste Freund oder die feste Freundin sein.\n\nAdjektive bekommen bei Frauen ein -a: 3iyan → 3iyana (müde), fer7an → fer7ana (froh)." + SRC_S, [
+("Was machst du gerade?","ach katdir? / chno katdir?",""),
+("Was gibt's Neues?","chno jdid? / ach kayn ma kayn?",""),
+("Nichts Besonderes","walou / ma kayn walou",""),
+("Lange nicht gesehen!","hadi modda ma chefnak!",""),
+("Schön, dich zu sehen","fr7t mli chftek",""),
+("Wie war dein Tag?","kif daz nharek?","daz = ist vergangen"),
+("Lass uns einen Tee trinken gehen","yallah nchrbu atay",""),
+("Lass uns was essen","yallah naklu chi 7aja",""),
+("Hast du heute Abend Zeit?","wach 3ndek lw9t had l3chiya?",""),
+("Ruf mich später an","3ayyet liya men b3d",""),
+("Kann ich einen Freund mitbringen?","wach n9der njib sa7bi?",""),
+("mein Freund / meine Freundin","sa7bi / sa7bti",""),
+("Bis morgen","nchofek ghedda",""),
+("Bis nächste Woche","ntla9aw simana jayya",""),
+("Bis gleich","nchofek men daba chwiya",""),
+("Komm, lass uns gehen!","yallah nmchiw!",""),
+("Sorry, ich bin spät dran","smeh liya, t3ettelt",""),
+("Ich bin müde","ana 3iyan","Frau: 3iyana"),
+("Ich freue mich","ana fer7an","Frau: fer7ana"),
+("Das ist richtig gut","zwin bzzaf / mzyan bzzaf",""),
+("Was machst du gern?","ach kay3jbek tdir?",""),
+("Ich mag Fußball","kay3jbni lkora",""),
+("Ich wohne in Deutschland","kanskun f lalman",""),
+("Ich bin Fotograf","ana msawwer","Frau: msawwra"),
+])
+
+P['satz-03'] = ("Sätze 3 – Zu Gast: Essen & Tee", "Sätze",
+"Bei Familie wird dir dauernd nachgelegt. chb3t (ich bin satt) und lhamdulillah helfen.\n\nbssa7tek sagt man nach dem Essen, Trinken, Duschen oder Friseur. Die Antwort ist immer lah y3tik ssa7a.\n\nNach dem Essen dankt man dem Gastgeber mit lah ykhlef." + SRC_S, [
+("Willkommen! (zu Gästen)","mer7ba bik / mer7ba bikom","bikom = an mehrere"),
+("Fühl dich wie zu Hause","dar darek","wörtlich: das Haus ist dein Haus"),
+("Bitte, bedien dich","tfeddel","zu einer Frau: tfeddli"),
+("Im Namen Gottes (vor dem Essen)","bismillah",""),
+("Iss!","kul!","Gastgeber sagen das oft mehrmals"),
+("Hast du Hunger?","fik jju3?",""),
+("Ich habe Hunger","fiya jju3",""),
+("Ich bin satt","chb3t",""),
+("Das ist sehr lecker","bnin bzzaf / ldid bzzaf",""),
+("Willst du Kaffee oder Tee?","bghiti 9ahwa wla atay?",""),
+("Noch ein Glas Tee?","bghiti chi kas d atay akhor?",""),
+("Nur ein bisschen, bitte","ghir chwiya 3afak",""),
+("Gib mir bitte das Brot","3tini lkhobz 3afak",""),
+("Lass uns essen","yallah naklu",""),
+("Wohl bekomm's","bssa7tek / bssa7a","nach Essen, Trinken, Duschen …"),
+("Danke (Antwort auf bssa7tek)","lah y3tik ssa7a",""),
+("Danke fürs Essen (an den Gastgeber)","lah ykhlef",""),
+("Gott sei Dank (nach dem Essen)","lhamdulillah",""),
+])
+
+P['satz-04'] = ("Sätze 4 – Unterwegs: Taxi & Wege", "Sätze",
+"chedd heißt hier nehmen: nchedd taxi = ich nehme ein Taxi.\n\nIm Petit Taxi fragt man nach dem Taxameter (lcontour). Läuft er nicht, den Preis vorher ausmachen." + SRC_S, [
+("Wo ist …?","fin kayn …? / fin kayna …?","kayna bei weiblichen Wörtern"),
+("Wo ist der Bahnhof?","fin kayna lagar?","lagar aus dem Französischen la gare"),
+("Wo ist die Bushaltestelle?","fin kayna lblasa d ttobis?",""),
+("Wo bekomme ich ein Taxi?","fin n9der nchedd taxi?",""),
+("Geh geradeaus","sir nichan",""),
+("Bieg rechts ab","dor 3la limen",""),
+("Bieg links ab","dor 3la lisser",""),
+("Ist es weit?","wach b3id?",""),
+("Es ist nah","9rib",""),
+("Halt hier, bitte","w9ef hna 3afak",""),
+("Läuft der Taxameter?","wach lcontour khddam?",""),
+("Zum Flughafen, bitte","l aeroport 3afak",""),
+("Wie viel kostet es bis …?","bch7al l …?",""),
+("Wann fährt der Bus ab?","imta kayt7errek ttobis?",""),
+("Fährt dieser Bus zum Strand?","wach had ttobis kaymchi l b7er?",""),
+("Der Zug hat Verspätung","ttran m3ettel",""),
+("Ich habe mich verlaufen","tlft",""),
+("Kannst du mir helfen?","momkin t3awenni?",""),
+("Ich suche ein Hotel","kan9elleb 3la chi otil",""),
+("Ich nehme ein Taxi","ghanchedd taxi",""),
+])
+
+P['satz-05'] = ("Sätze 5 – Souk, Café & Handeln", "Sätze",
+"Handeln gehört im Souk dazu. Freundlich bleiben, ruhig weggehen, oft kommt dann ein besserer Preis.\n\nhak heißt „hier, nimm“ beim Überreichen, zu einer Frau haki." + SRC_S, [
+("Wie viel kostet das?","bch7al hada? / ch7al hada?",""),
+("Das ist zu teuer","ghali bzzaf",""),
+("Geht es billiger?","n9es chwiya 3afak","n9es = runtergehen (mit dem Preis)"),
+("Was ist dein letzter Preis?","chno akhir taman?",""),
+("Ich gebe dir 50 Dirham","n3tik khamsin derhem",""),
+("Hast du etwas Günstigeres?","3ndek chi 7aja rkhisa?",""),
+("Ich schaue nur","ghir kanchof",""),
+("Ich nehme das","bghit hada",""),
+("Das gefällt mir","3jbni hada",""),
+("Nein danke, ich will es nicht","la chokran, ma bghitoch",""),
+("Hast du Wechselgeld?","wach 3ndek sserf?",""),
+("Gib mir ein Kilo Tomaten","3tini kilo d matecha",""),
+("Gibt es …?","wach kayn …?",""),
+("Es ist keins mehr da","ma b9ach",""),
+("Einen Minztee, bitte","wa7ed atay b na3na3 3afak",""),
+("Einen Kaffee halb-halb, bitte","wa7ed nss nss 3afak",""),
+("Die Rechnung, bitte","l7ssab 3afak",""),
+("Kann ich mit Karte zahlen?","wach n9der nkhelles b lkarta?",""),
+("Wo ist die Toilette?","fin kayn twalit?",""),
+("Hier, bitte (beim Überreichen)","hak / haki","haki zu einer Frau"),
+])
+
 # „sie“ ist im Deutschen doppeldeutig: Karten mit hiya/huma eindeutig beschriften
 def clarify(de, da, note):
     if re.match(r'^hiya\b', da):
@@ -897,7 +1026,7 @@ for pid, (title, src, notes, cards, *ver) in P.items():
     json.dump({"id": pid, "version": ver[0] if ver else 1, "title": title, "notes": notes, "cards": [list(c) for c in cards]},
               open(f"{OUT}/{pid}.json", "w"), ensure_ascii=False, indent=1)
 
-order = ['basics-01','basics-02','yt-01','basics-03','basics-04','yt-02','basics-05','basics-06','yt-03','basics-07','basics-08','yt-04','basics-09','yt-05','basics-10','yt-06','basics-11','yt-07','yt-08',
+order = ['basics-01','basics-02','satz-01','satz-02','satz-03','satz-04','satz-05','yt-01','basics-03','basics-04','yt-02','basics-05','basics-06','yt-03','basics-07','basics-08','yt-04','basics-09','yt-05','basics-10','yt-06','basics-11','yt-07','yt-08',
          'doda-farben','doda-koerper','doda-kleidung','doda-tiere','doda-gemuese','doda-essen','doda-wetter',
          'doda-berufe','doda-gesundheit','doda-praep','doda-uhrzeit','doda-woerter','doda-verben-alltag','doda-verben-reden']
 index, total = [], 0

@@ -8,14 +8,49 @@
  },
  {
   "id": "basics-02",
-  "version": 2,
+  "version": 3,
   "title": "Basics 2 – Kennenlernen & Verständigung",
   "source": "Basics · 20 Karten",
   "file": "basics-02.json"
  },
  {
+  "id": "satz-01",
+  "version": 1,
+  "title": "Sätze 1 – Familie",
+  "source": "Sätze · 24 Karten",
+  "file": "satz-01.json"
+ },
+ {
+  "id": "satz-02",
+  "version": 1,
+  "title": "Sätze 2 – Freunde & Smalltalk",
+  "source": "Sätze · 24 Karten",
+  "file": "satz-02.json"
+ },
+ {
+  "id": "satz-03",
+  "version": 1,
+  "title": "Sätze 3 – Zu Gast: Essen & Tee",
+  "source": "Sätze · 18 Karten",
+  "file": "satz-03.json"
+ },
+ {
+  "id": "satz-04",
+  "version": 1,
+  "title": "Sätze 4 – Unterwegs: Taxi & Wege",
+  "source": "Sätze · 20 Karten",
+  "file": "satz-04.json"
+ },
+ {
+  "id": "satz-05",
+  "version": 1,
+  "title": "Sätze 5 – Souk, Café & Handeln",
+  "source": "Sätze · 20 Karten",
+  "file": "satz-05.json"
+ },
+ {
   "id": "yt-01",
-  "version": 4,
+  "version": 5,
   "title": "Grammatik 1 – Pronomen, Schreibweise & Präsens",
   "source": "Grammatik · 40 Karten",
   "file": "yt-01.json"
@@ -36,7 +71,7 @@
  },
  {
   "id": "yt-02",
-  "version": 4,
+  "version": 5,
   "title": "Grammatik 2 – Neue Verben & Futur (ghadi / gha)",
   "source": "Grammatik · 24 Karten",
   "file": "yt-02.json"
@@ -57,7 +92,7 @@
  },
  {
   "id": "yt-03",
-  "version": 4,
+  "version": 5,
   "title": "Grammatik 3 – Vergangenheit",
   "source": "Grammatik · 36 Karten",
   "file": "yt-03.json"
@@ -78,7 +113,7 @@
  },
  {
   "id": "yt-04",
-  "version": 2,
+  "version": 3,
   "title": "Grammatik 4 – Nomen: Geschlecht, Plural & Artikel",
   "source": "Grammatik · 44 Karten",
   "file": "yt-04.json"
@@ -120,14 +155,14 @@
  },
  {
   "id": "yt-07",
-  "version": 1,
+  "version": 2,
   "title": "Grammatik 6 – Fragen stellen & antworten",
   "source": "Grammatik · 20 Karten",
   "file": "yt-07.json"
  },
  {
   "id": "yt-08",
-  "version": 1,
+  "version": 2,
   "title": "Grammatik 7 – Sätze mit Adjektiven",
   "source": "Grammatik · 27 Karten",
   "file": "yt-08.json"
@@ -211,7 +246,7 @@
  },
  {
   "id": "doda-woerter",
-  "version": 1,
+  "version": 2,
   "title": "Wortschatz – Kleine Wörter 2",
   "source": "Wortschatz · 15 Karten",
   "file": "doda-woerter.json"

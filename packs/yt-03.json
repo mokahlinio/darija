@@ -1,8 +1,8 @@
 {
  "id": "yt-03",
- "version": 4,
+ "version": 5,
  "title": "Grammatik 3 – Vergangenheit",
- "notes": "NEUE VERBEN (Grundform)\ndir = machen · khdem = arbeiten · 3um = schwimmen · kteb = schreiben · khud = nehmen\n\nVERGANGENHEIT – zwei Formen\n\n1) Mit kan (war) + Präsensform\n   ana kunt · nta/nti kunti · howa kan · hiya kanet\n   7na kunna · ntuma kuntu · huma kanu\n   ana kunt kanakul = ich war am Essen / ich aß (früher)\n\n2) Ohne kan: Grundform + Endung (im Alltag häufiger)\n   ana -t · nta/nti -ti · howa – · hiya -at\n   7na -na · ntuma -tu · huma -u\n   ana chrebt, nta chrebti, howa chreb, hiya chrbat, 7na chrebna, ntuma chrebtu, huma chrbu\n\nAUSNAHME: Verben mit i/u in der Mitte (dir, sug, 3um …)\n   Bei ich/du/wir/ihr wird daraus ein e, bei er/sie/sie (Pl.) ein a:\n   dert, derti, dar, dart, derna, dertu, daru\n\nNeues Wort: ktab = Buch\n\nHinweis: Aus dem automatischen YouTube-Transkript rekonstruiert. ⚠︎ = im Video nachhören.",
+ "notes": "NEUE VERBEN (Grundform)\ndir = machen · khdem = arbeiten · 3um = schwimmen · kteb = schreiben · khud = nehmen\n\nVERGANGENHEIT – zwei Formen\n\n1) Mit kan (war) + Präsensform\n   ana kunt · nta/nti kunti · howa kan · hiya kanet\n   7na kunna · ntuma kuntu · huma kanu\n   ana kunt kanakul = ich war am Essen / ich aß (früher)\n\n2) Ohne kan: Grundform + Endung (im Alltag häufiger)\n   ana -t · nta/nti -ti · howa – · hiya -at\n   7na -na · ntuma -tu · huma -u\n   ana chrebt, nta chrebti, howa chreb, hiya chrbat, 7na chrebna, ntuma chrebtu, huma chrbu\n\nAUSNAHME: Verben mit i/u in der Mitte (dir, sug, 3um …)\n   Bei ich/du/wir/ihr wird daraus ein e, bei er/sie/sie (Pl.) ein a:\n   dert, derti, dar, dart, derna, dertu, daru\n\nNeues Wort: ktab = Buch\n\nHinweis: Aus YouTube-Lernvideos zusammengefasst, unsichere Stellen im Dezember 2026 nachgeprüft.",
  "cards": [
   [
    "Mach! (Grundform: machen)",
@@ -27,7 +27,7 @@
   [
    "Nimm! (Grundform: nehmen)",
    "khud / khod",
-   "⚠︎ im Video nachhören"
+   ""
   ],
   [
    "Buch",
@@ -181,8 +181,8 @@
   ],
   [
    "Ich habe ein Buch genommen",
-   "ana khdit ktab / ana kunt kanakhod ktab",
-   "⚠︎ im Video nachhören"
+   "ana khdit ktab",
+   "kunt kanakhod ktab = ich habe (früher) immer ein Buch genommen"
   ]
  ]
 }

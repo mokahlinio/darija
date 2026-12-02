@@ -1,8 +1,8 @@
 {
  "id": "yt-01",
- "version": 4,
+ "version": 5,
  "title": "Grammatik 1 – Pronomen, Schreibweise & Präsens",
- "notes": "PERSONALPRONOMEN\nana = ich\nnta = du (m) · nti = du (f)\nhowa = er · hiya = sie\n7na = wir\nntuma = ihr\nhuma = sie (Plural)\n\nZAHLEN ALS BUCHSTABEN (Chat-Schreibweise)\n7 = ح → hartes H aus dem Hals (7na)\n9 = ق → tiefes K hinten im Rachen\nkh = خ → wie „ch“ in „Bach“\nj → wie in „Journal“, nicht wie in „ja“\n\nPRÄSENS = Präfix + Grundform\nDie Grundform ist der Imperativ (kul = iss!, chrob = trink!, sug = fahr!).\nana → kan-          kansug\nnta / hiya → kat-   katsug\nnti → kat- … -i     katsugi\nhowa → kay-         kaysug\n7na → kan- … -u     kansugu\nntuma → kat- … -u   katsugu\nhuma → kay- … -u    kaysugu\nBei „essen“ kommt ein a dazu: kan-a-kul.\n\nTIPP\nDas Subjekt fällt meist weg: „kanchrob atay“ reicht für „Ich trinke Tee“ – die Endung verrät, wer gemeint ist.\n\nHinweis: Aus dem automatischen YouTube-Transkript rekonstruiert. Mit ⚠︎ markierte Karten im Video nachhören.",
+ "notes": "PERSONALPRONOMEN\nana = ich\nnta = du (m) · nti = du (f)\nhowa = er · hiya = sie\n7na = wir\nntuma = ihr\nhuma = sie (Plural)\n\nZAHLEN ALS BUCHSTABEN (Chat-Schreibweise)\n7 = ح → hartes H aus dem Hals (7na)\n9 = ق → tiefes K hinten im Rachen\nkh = خ → wie „ch“ in „Bach“\nj → wie in „Journal“, nicht wie in „ja“\n\nPRÄSENS = Präfix + Grundform\nDie Grundform ist der Imperativ (kul = iss!, chrob = trink!, sug = fahr!).\nana → kan-          kansug\nnta / hiya → kat-   katsug\nnti → kat- … -i     katsugi\nhowa → kay-         kaysug\n7na → kan- … -u     kansugu\nntuma → kat- … -u   katsugu\nhuma → kay- … -u    kaysugu\nBei „essen“ kommt ein a dazu: kan-a-kul.\n\nTIPP\nDas Subjekt fällt meist weg: „kanchrob atay“ reicht für „Ich trinke Tee“ – die Endung verrät, wer gemeint ist.\n\nHinweis: Aus YouTube-Lernvideos zusammengefasst, unsichere Stellen im Dezember 2026 nachgeprüft.",
  "cards": [
   [
    "ich",
@@ -47,7 +47,7 @@
   [
    "Hemd",
    "9amija",
-   "9 = ق, tiefes K hinten im Rachen · ⚠︎ Beispiel unsicher"
+   "9 = ق, tiefes K hinten im Rachen"
   ],
   [
    "hässlich",
@@ -57,7 +57,7 @@
   [
    "Kamel",
    "jmel",
-   "j wie in „Journal“ · ⚠︎ Beispiel unsicher"
+   "j wie in „Journal“"
   ],
   [
    "Iss! (Grundform: essen)",
